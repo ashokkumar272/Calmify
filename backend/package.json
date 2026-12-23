@@ -87,12 +87,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourusername/calmify-backend.git"
+    "url": "https://github.com/ashokkumar272/Calmify.git"
   },
   "bugs": {
-    "url": "https://github.com/yourusername/calmify-backend/issues"
+    "url": "https://github.com/ashokkumar272/Calmify/issues"
   },
-  "homepage": "https://github.com/yourusername/calmify-backend#readme",
+  "homepage": "https://github.com/ashokkumar272/Calmify/tree/main/backend",
   "lint-staged": {
     "*.js": [
       "eslint --fix",

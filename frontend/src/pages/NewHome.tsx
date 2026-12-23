@@ -59,25 +59,25 @@ export default function NewHome() {
 
   const previewContent = {
     ai: {
-      tag: "Immediate AI companion",
+      tag: "Chat assistant",
       title: "Active listening and grounding whenever you need an ear",
       message: "It sounds like you've been carrying a heavy weight lately. Would you like to try a 2-minute 4-7-8 breathing exercise together, or simply talk through what happened today?",
       options: ["Start 2-min breathing exercise", "I just want to vent", "Connect me to a real person"],
-      meta: "Always on · Completely confidential · Crisis-trained"
+      meta: "AI conversation · Example response"
     },
     peer: {
-      tag: "Trained peer volunteers",
+      tag: "Peer support",
       title: "Shared lived experience with someone who understands",
-      message: "Hey there. I'm Alex — I went through severe academic anxiety during my college years. You're completely safe here, and you can share as much or as little as you feel comfortable with.",
+      message: "Hey there. I'm Alex — I went through severe academic anxiety during my college years. You can share as much or as little as you feel comfortable with.",
       options: ["Request a peer match", "View volunteer profiles", "Learn how peers are vetted"],
-      meta: "Anonymous chat · Trained listeners · Community support"
+      meta: "Peer chat · Example conversation"
     },
     counselor: {
-      tag: "Licensed therapists",
-      title: "Professional mental healthcare for structured guidance",
-      message: "Welcome to confidential counseling. We work together on evidence-based strategies (CBT, DBT, mindfulness) tailored to your personal goals and mental wellness plan.",
-      options: ["Book initial intake session", "Browse licensed specialists", "Emergency support"],
-      meta: "Verified credentials · Encrypted clinical notes · Crisis escalation"
+      tag: "Counselor sessions",
+      title: "Explore the counselor session workflow",
+      message: "Welcome to this sample session. What would you like to focus on today?",
+      options: ["Book initial intake session", "View session requests", "Emergency support"],
+      meta: "Counselor view · Example conversation"
     }
   };
 
@@ -86,25 +86,25 @@ export default function NewHome() {
       step: "01",
       icon: Brain,
       title: "Empathetic AI companion",
-      description: "Available 24 hours a day for crisis de-escalation, guided mindfulness, and active listening without judgment or appointment delays."
+      description: "Try a guided conversation or explore a mindfulness exercise. AI responses can be wrong."
     },
     {
       step: "02",
       icon: Users,
       title: "Peer volunteer network",
-      description: "Connect 1-on-1 with trained community volunteers who understand the reality of burnout, isolation, and academic or career pressure."
+      description: "Send a request to a peer account and start a conversation when someone accepts."
     },
     {
       step: "03",
       icon: MessageCircle,
-      title: "Licensed counseling",
-      description: "Access certified therapists and clinical counselors for comprehensive psychotherapy, personalized wellness plans, and crisis intervention."
+      title: "Counselor requests",
+      description: "Request a counselor session and see how the counselor dashboard manages requests."
     },
     {
       step: "04",
       icon: Shield,
-      title: "Complete privacy protection",
-      description: "Anonymous sessions with zero identity verification required. End-to-end encrypted chats and automated session wiping upon exit."
+      title: "Guest access",
+      description: "Try the interface without registering an email address. Closing a tab does not guarantee deletion."
     }
   ];
 
@@ -173,7 +173,7 @@ export default function NewHome() {
 
           {/* Subtitle */}
           <p className="text-base sm:text-lg text-[var(--color-ink-2)] max-w-2xl mx-auto leading-relaxed mb-10 font-normal">
-            A quiet space combining immediate crisis-trained AI companionship, vetted peer listeners, and licensed therapists whenever life feels heavy.
+            Explore AI chat, peer support and counselor requests in a student-built demo. Please use fictional details.
           </p>
 
           {/* CTAs */}
@@ -183,7 +183,7 @@ export default function NewHome() {
               disabled={isStartingAnonymous}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[var(--color-accent)] text-[var(--color-accent-ink)] px-7 py-3 rounded-[var(--radius-pill)] font-semibold text-sm hover:bg-[var(--color-accent-hi)] transition-colors shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] disabled:opacity-70 cursor-pointer"
             >
-              <span>{isStartingAnonymous ? "Starting session..." : "Start free and anonymous"}</span>
+              <span>{isStartingAnonymous ? "Starting session..." : "Start a guest session"}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
             <button
@@ -191,17 +191,17 @@ export default function NewHome() {
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[oklch(22%_0.05_25)] text-[oklch(84%_0.10_25)] border border-[oklch(38%_0.08_25)] px-6 py-3 rounded-[var(--radius-pill)] font-medium text-sm hover:bg-[oklch(26%_0.06_25)] transition-colors"
             >
               <Phone className="w-4 h-4" />
-              <span>Crisis helpline (988)</span>
+              <span>Crisis resources</span>
             </button>
           </div>
 
           {/* Signals */}
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-[var(--color-muted)]">
-            <span>Anonymous sessions</span>
+            <span>Guest sessions</span>
             <span className="text-[var(--color-rule)]">/</span>
             <span>Zero waitlist</span>
             <span className="text-[var(--color-rule)]">/</span>
-            <span>End-to-end encrypted</span>
+            <span>Demo environment</span>
           </div>
         </div>
 
@@ -280,20 +280,20 @@ export default function NewHome() {
         <div className="max-w-6xl mx-auto px-6 py-9">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             <div>
-              <div className="font-display text-3xl md:text-4xl text-[var(--color-ink)] font-medium mb-1 num">24/7</div>
-              <div className="text-xs text-[var(--color-muted)]">Immediate AI companion</div>
+              <div className="font-display text-3xl md:text-4xl text-[var(--color-ink)] font-medium mb-1 num">AI</div>
+              <div className="text-xs text-[var(--color-muted)]">Chat assistant</div>
             </div>
             <div>
-              <div className="font-display text-3xl md:text-4xl text-[var(--color-ink)] font-medium mb-1 num">100%</div>
-              <div className="text-xs text-[var(--color-muted)]">Anonymous session option</div>
+              <div className="font-display text-3xl md:text-4xl text-[var(--color-ink)] font-medium mb-1 num">Guest</div>
+              <div className="text-xs text-[var(--color-muted)]">No email required</div>
             </div>
             <div>
-              <div className="font-display text-3xl md:text-4xl text-[var(--color-ink)] font-medium mb-1 num">&lt; 1 min</div>
-              <div className="text-xs text-[var(--color-muted)]">Average connection speed</div>
+              <div className="font-display text-3xl md:text-4xl text-[var(--color-ink)] font-medium mb-1 num">Peer</div>
+              <div className="text-xs text-[var(--color-muted)]">Live chat requests</div>
             </div>
             <div>
-              <div className="font-display text-3xl md:text-4xl text-[var(--color-ink)] font-medium mb-1">Licensed</div>
-              <div className="text-xs text-[var(--color-muted)]">Therapists and trained peers</div>
+              <div className="font-display text-3xl md:text-4xl text-[var(--color-ink)] font-medium mb-1">Counselor</div>
+              <div className="text-xs text-[var(--color-muted)]">Session dashboard</div>
             </div>
           </div>
         </div>
@@ -312,7 +312,7 @@ export default function NewHome() {
               Care designed around what you need right now.
             </h2>
             <p className="text-sm text-[var(--color-muted)] leading-relaxed">
-              Mental health support should never be rigid. Calmify gives you three clear levels of guidance, from silent exercises to professional psychotherapy.
+              Explore a mindfulness exercise, try AI chat or request a session with a peer or counselor.
             </p>
           </div>
 
@@ -363,18 +363,18 @@ export default function NewHome() {
             {[
               {
                 step: "01",
-                title: "Open an anonymous chat",
-                desc: "Choose an alias or enter as a guest to immediately share what is on your mind with our AI companion."
+                title: "Open a guest chat",
+                desc: "Enter as a guest and try the AI chat with a fictional example."
               },
               {
                 step: "02",
-                title: "Choose your level of care",
-                desc: "Stay with the AI for breathing and grounding, or request to be connected with a peer or licensed therapist."
+                title: "Choose a conversation",
+                desc: "Stay with the AI for breathing and grounding, or request to be connected with a peer or counselor."
               },
               {
                 step: "03",
                 title: "Leave or stay connected",
-                desc: "Save your progress securely with an encrypted account or wipe the conversation clean as soon as you close the tab."
+                desc: "Use the session list to revisit conversations on your registered account."
               }
             ].map((step) => (
               <div
@@ -409,18 +409,18 @@ export default function NewHome() {
             <div>
               <span className="text-xs text-[var(--color-accent)] font-medium block mb-2">Safety and ethics</span>
               <h2 className="text-3xl font-display font-medium text-[var(--color-ink)] leading-tight mb-4">
-                Your vulnerability deserves absolute privacy.
+                What to know before you chat
               </h2>
               <p className="text-sm text-[var(--color-muted)] leading-relaxed mb-6">
-                Calmify is built on the standard that mental health support must be safe to explore. We never sell behavioral data, we support full anonymity, and our clinical protocols follow HIPAA guidelines.
+                Guest sessions can still store messages. AI requests may send text to an external provider. Use fictional examples and leave out names, contact details and personal health information.
               </p>
 
               <div className="space-y-3">
                 {[
-                  "End-to-end encrypted messaging",
-                  "Anonymous sessions with one click",
-                  "Crisis protocol with immediate helpline routing",
-                  "Zero advertising and no data brokerage"
+                  "Messages may be stored",
+                  "Guest sessions with one click",
+                  "Support resources in the crisis section",
+                  "No guaranteed emergency response"
                 ].map((point, i) => (
                   <div key={i} className="flex items-center gap-2.5 text-xs text-[var(--color-ink-2)]">
                     <CheckCircle2 className="w-4 h-4 text-[var(--color-accent)] flex-shrink-0" />
@@ -446,7 +446,7 @@ export default function NewHome() {
                 disabled={isStartingAnonymous}
                 className="w-full inline-flex items-center justify-center gap-2 bg-[var(--color-accent)] text-[var(--color-accent-ink)] py-3 px-6 rounded-[var(--radius-pill)] text-xs font-semibold hover:bg-[var(--color-accent-hi)] transition-colors shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] disabled:opacity-70 cursor-pointer"
               >
-                <span>{isStartingAnonymous ? "Starting session..." : "Get started anonymously"}</span>
+                <span>{isStartingAnonymous ? "Starting session..." : "Start a guest session"}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -463,7 +463,7 @@ export default function NewHome() {
               <span className="font-display text-base text-[var(--color-ink)] font-medium">Calmify</span>
             </div>
             <p className="max-w-sm leading-relaxed">
-              Quiet, confidential mental healthcare for students, individuals, and communities.
+              A student project exploring different ways to request support.
             </p>
           </div>
 
@@ -475,7 +475,7 @@ export default function NewHome() {
               onClick={() => navigate('/crisis')}
               className="text-[oklch(84%_0.10_25)] hover:underline cursor-pointer font-medium"
             >
-              Emergency Helpline (988)
+              Crisis resources
             </span>
           </div>
         </div>
@@ -484,7 +484,7 @@ export default function NewHome() {
           <span>© 2026 Calmify. Built with care for human wellbeing.</span>
           <div className="flex items-center gap-1.5">
             <Lock className="w-3.5 h-3.5" />
-            <span>Encrypted and confidential</span>
+            <span>Student project · Demo only</span>
           </div>
         </div>
       </footer>
