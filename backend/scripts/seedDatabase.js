@@ -53,35 +53,41 @@ const seedUsers = [
   }
 ];
 
-async function seed() {
+async function seed({ uri, environment, database, users }) {
+  if (environment !== 'development' ||
+      !/^mongodb:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/calmify_demo$/.test(uri || '')) {
+    throw new Error('Use NODE_ENV=development and a local calmify_demo database only.');
+  }
+
+  await database.connect(uri);
   try {
-    const mongoUri = process.env.MONGODB_URI;
-    if (!mongoUri) {
-      throw new Error('MONGODB_URI is not set in backend .env file');
+    for (const demo of seedUsers) {
+      const existing = await users.exists({
+        $or: [{ username: demo.username }, { email: demo.email }]
+      });
+      if (existing) {
+        console.log('Skipped existing demo identity:', demo.role);
+        continue;
+      }
+      // create runs the password hashing hook on the User model.
+      await users.create(demo);
+      console.log('Created demo account:', demo.role);
     }
-
-    console.log('Connecting to MongoDB...');
-    await mongoose.connect(mongoUri);
-    console.log('Connected to MongoDB.');
-
-    console.log('Clearing existing users...');
-    await User.deleteMany({});
-    console.log('Users collection cleared.');
-
-    console.log('Seeding new test users...');
-    for (const u of seedUsers) {
-      const user = new User(u);
-      await user.save();
-      console.log(`Created ${u.role} user: ${u.username} (${u.email})`);
-    }
-
-    console.log('Seeding completed successfully!');
-  } catch (error) {
-    console.error('Seeding failed:', error);
   } finally {
-    await mongoose.disconnect();
-    console.log('Disconnected from MongoDB.');
+    await database.disconnect();
   }
 }
 
-seed();
+if (require.main === module) {
+  seed({
+    uri: process.env.MONGODB_URI,
+    environment: process.env.NODE_ENV,
+    database: mongoose,
+    users: User
+  }).catch(error => {
+    console.error('Seeding failed:', error.message);
+    process.exitCode = 1;
+  });
+}
+
+module.exports = { seed };

@@ -1,73 +1,107 @@
-# 🧠 Calmify — AI-Powered Mental Health Support Platform
+# Calmify
 
-<div align="center">
-  <img src="frontend/public/calmifylogo.png" alt="Calmify Logo" width="180" />
-  <p><strong>A comprehensive, secure, and modern mental health platform featuring AI-powered support, real-time peer & professional counseling, and standardized psychological assessments.</strong></p>
-</div>
+A full-stack student project exploring how people can move from a self-guided chat to a live conversation with a peer or counselor. React and TypeScript power the interface. Express, Socket.IO and MongoDB handle requests, messages and session history.
 
----
+[Hosted frontend](https://calmify-frontend-363o.onrender.com/) · [Local setup](#local-setup) · [Two-browser demo](#two-browser-demo) · [Tests](#tests)
 
-## 🔑 Test Credentials
+**Demo only.** Use fictional information. Guest sessions can store messages, and configured AI providers may receive prompts. The project does not guarantee a staffed response or emergency assistance.
 
-Use these pre-configured accounts to log in and explore the role-based workflows:
+## Product walkthrough
 
-| Role | Email | Password | Purpose |
-| :--- | :--- | :--- | :--- |
-| **Patient** | `patient@calmify.com` | `password123` | Chat with AI, request peer support/counseling, take health tests |
-| **Peer Volunteer** | `peer@calmify.com` | `password123` | Accept pending support request sessions, chat with peers |
-| **Professional Counselor** | `counselor@calmify.com` | `password123` | Accept clinical sessions, write patient notes & records |
-| **Administrator** | `admin@calmify.com` | `password123` | View system analytics and platform moderation metrics |
+~~~mermaid
+flowchart LR
+  A[Guest or patient] --> B[Chat assistant]
+  A --> C[Request a session]
+  C --> D[Peer queue]
+  C --> E[Counselor queue]
+  D --> F[Live conversation]
+  E --> F
+~~~
 
-*Note: Make sure to run the seed script (detailed below) to populate these users in your database.*
+<details>
+<summary>View the original landing page screenshot</summary>
 
----
+This earlier portfolio capture predates the dark theme. Its service and privacy claims are historical design copy and have not been verified.
 
-## ⚡ Getting Started
+![Early Calmify landing page with chat and crisis resource entry points](docs/early-home.png)
+</details>
 
-### 1. Prerequisites
-- Node.js (v18+)
-- MongoDB Atlas cluster or local MongoDB instance
+| Role | Start here | What to explore |
+| --- | --- | --- |
+| Patient | /chatbot | Guest chat, assessments, meditation and support requests |
+| Peer | /dashboard | Available requests, peer chats and resources |
+| Counselor | /dashboard | Session requests, session details and notes |
+| Admin | /admin/analytics | Aggregate activity and analytics |
 
-### 2. Backend Setup
-1. Navigate to the backend directory:
-   ```bash
-   cd backend
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Create a `.env` file based on `.env.example` and set your variables (MongoDB URI, JWT Secrets, OpenAI configuration).
-4. Seed the database with the test users:
-   ```bash
-   npm run seed
-   ```
-5. Start the development server (runs on port `5001`):
-   ```bash
-   npm run dev
-   ```
+## How it works
 
-### 3. Frontend Setup
-1. Navigate to the frontend directory:
-   ```bash
-   cd ../frontend
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Create a `.env` file based on `.env.example` (points to `http://localhost:5001/api`, matching the backend port).
-4. Start the Vite development server (runs on port `8080`):
-   ```bash
-   npm run dev
-   ```
+~~~mermaid
+flowchart TD
+  UI[React client] -->|REST requests| API[Express API]
+  UI <-->|Live events| WS[Socket.IO]
+  API --> DB[(MongoDB)]
+  WS --> DB
+  API -->|Optional| AI[Groq chat provider]
+  API --> U[Urgent request workflow]
+~~~
 
----
+- [Role routing](frontend/src/components/HomeRedirect.tsx) selects the first screen after login. [Backend middleware](backend/middleware/rbac.js) defines role and permission checks separately.
+- [HTTP requests](frontend/src/services/api.ts) use the API path. [Socket.IO](frontend/src/services/socket.ts) uses the server origin for live events. Both default to port 5000.
+- [Chat provider](backend/utils/aiChatbot.js) supports Groq and fallback responses. A fallback response does not establish provider availability.
+- [Escalation routes](backend/routes/urgent.js) accept session details, severity and a reason, then expose alert and response operations. These are application workflows. Clinical accuracy and real-world response times have not been evaluated.
 
-## ✨ Core Features
+## Local setup
 
-- **AI-Powered Chatbot:** Empathic, context-aware AI psychology assistant using Azure OpenAI (CBT & DBT principles).
-- **Crisis Detection & Mitigation:** Scans user inputs for suicide or self-harm keywords, automatically escalates to emergency state, and redirects to Indian national support networks.
-- **Real-Time Counseling Chat:** Socket.io-driven chatrooms connecting patients with volunteers (peer support) and professionals (counselors).
-- **Standardized Assessments:** Standardized mental wellness questionnaires including PHQ-9 (Depression), GAD-7 (Anxiety), and GHQ-12 (General Health).
-- **Counselor Documentation:** Secured case record templates and session ratings.
+Use Node.js 22 or later, npm and a local MongoDB instance. Run the following commands from the repository root in PowerShell. Keep local environment files out of Git.
+
+~~~powershell
+if (!(Test-Path backend/.env)) { Copy-Item backend/.env.example backend/.env }
+if (!(Test-Path frontend/.env)) { Copy-Item frontend/.env.example frontend/.env }
+npm install --prefix backend
+npm install --prefix frontend
+~~~
+
+For a fresh checkout, copy each example once. Preserve any existing local settings. Set these values in the respective files.
+
+| File | Variable | Local value |
+| --- | --- | --- |
+| backend/.env | MONGODB_URI | mongodb://127.0.0.1:27017/calmify_demo |
+| backend/.env | NODE_ENV | development |
+| backend/.env | PORT | 5000 |
+| backend/.env | ALLOWED_ORIGINS | http://localhost:8080 |
+| backend/.env | JWT_SECRET, JWT_REFRESH_SECRET, SESSION_SECRET | A different random secret for each |
+| backend/.env | GROQ_API_KEY | Optional for live model responses |
+| frontend/.env | VITE_API_URL | http://localhost:5000/api |
+
+In one terminal, run the backend. Seed only an isolated local demo database. The optional seed command creates four predictable test accounts, including an administrator. It skips existing email addresses or usernames. Never expose a seeded server publicly.
+
+~~~sh
+cd backend
+npm run seed
+npm run dev
+~~~
+
+Check [API health](http://localhost:5000/api/health) for database connectivity. In a second terminal from the repository root, start the frontend.
+
+~~~sh
+cd frontend
+npm run dev
+~~~
+
+Open [localhost:8080](http://localhost:8080). If another process occupies either port, update the API URL and allowed origins together.
+
+## Two-browser demo
+
+1. Open two browser profiles so the sign-ins remain separate. Use the patient and peer fixtures in the [local seed script](backend/scripts/seedDatabase.js).
+2. In the patient window, open /peer/request and submit a fictional request about preparing for an exam.
+3. In the peer window, open /peer/available and accept the request. Check that each window opens the same session.
+4. Exchange a message in each direction. Check the session list after leaving. Repeat with the counselor fixture to explore the counselor view.
+
+## Tests
+
+~~~sh
+npm test --prefix backend -- --runInBand --coverage=false
+npm run build --prefix frontend
+~~~
+
+The Jest suite checks the demo database guard, repeated runs, identity conflicts and cleanup after write errors using test doubles. The browser walkthrough requires a running database and separate sessions.
