@@ -6,6 +6,10 @@ A full-stack student project exploring how people can move from a self-guided ch
 
 **Demo only.** Use fictional information. Guest sessions can store messages, and configured AI providers may receive prompts. The project does not guarantee a staffed response or emergency assistance.
 
+## Follow a session
+
+Use the [two-browser demo](#two-browser-demo) to see the same conversation from both sides. Start with a fictional concern such as exam stress, request a handoff, then accept it in the second browser.
+
 ## Product walkthrough
 
 ~~~mermaid
